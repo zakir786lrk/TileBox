@@ -5,4 +5,4 @@
 -keep class kotlin.LazyKt { *; }
 
 # Entry points invoked by the minified instrumentation test.
--keep class com.rbn.qtsettings.BackupRestoreTestBridgeKt* { *; }
+-keep class com.zakir786lrk.tilebox.BackupRestoreTestBridgeKt* { *; }

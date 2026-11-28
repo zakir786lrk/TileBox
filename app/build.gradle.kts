@@ -6,15 +6,15 @@ plugins {
 }
 
 android {
-    namespace = "com.rbn.qtsettings"
+    namespace = "com.zakir786lrk.tilebox"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.rbn.qtsettings"
+        applicationId = "com.zakir786lrk.tilebox"
         minSdk = 29
         targetSdk = 37
-        versionCode = 13
-        versionName = "1.5.1"
+        versionCode = 1
+        versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         testInstrumentationRunnerArguments += mapOf(

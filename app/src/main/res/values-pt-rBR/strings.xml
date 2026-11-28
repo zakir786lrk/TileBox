@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">Configurações QuickTile</string>
 
     <!-- Tile Labels -->
     <string name="tile_label_private_dns">DNS Privado</string>

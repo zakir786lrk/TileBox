@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">QuickTile Ayarları</string>
 
     <!-- Tile Labels -->
     <string name="tile_label_private_dns">Özel DNS</string>

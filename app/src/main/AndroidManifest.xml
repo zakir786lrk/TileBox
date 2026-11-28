@@ -5,6 +5,9 @@
     <uses-permission
         android:name="android.permission.WRITE_SECURE_SETTINGS"
         tools:ignore="ProtectedPermissions" />
+    <uses-permission
+        android:name="android.permission.WRITE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
@@ -15,10 +18,12 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
     <queries>
         <package android:name="moe.shizuku.privileged.api" />
-        <provider android:authorities="com.rbn.qtsettings.shizuku" />
+        <provider android:authorities="com.zakir786lrk.tilebox.shizuku" />
     </queries>
 
     <application
@@ -30,12 +35,12 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.QuickTileSettings"
+        android:theme="@style/Theme.TileBox"
         tools:targetApi="33">
 
         <provider
             android:name="rikka.shizuku.ShizukuProvider"
-            android:authorities="com.rbn.qtsettings.shizuku"
+            android:authorities="com.zakir786lrk.tilebox.shizuku"
             android:multiprocess="false"
             android:enabled="true"
             android:exported="true"
@@ -44,7 +49,7 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:theme="@style/Theme.QuickTileSettings">
+            android:theme="@style/Theme.TileBox">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -59,11 +64,19 @@
             android:noHistory="true"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
             android:taskAffinity=""
-            android:theme="@style/Theme.QuickTileSettings.QuickActionsPopup">
+            android:theme="@style/Theme.TileBox.QuickActionsPopup">
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".PowerMenuActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.TileBox.QuickActionsPopup" />
 
         <activity
             android:name=".ShortcutActionActivity"
@@ -71,16 +84,23 @@
             android:excludeFromRecents="true"
             android:noHistory="true"
             android:taskAffinity=""
-            android:theme="@style/Theme.QuickTileSettings.Transparent">
+            android:theme="@style/Theme.TileBox.Transparent">
             <intent-filter>
-                <action android:name="com.rbn.qtsettings.action.DNS_OFF" />
-                <action android:name="com.rbn.qtsettings.action.DNS_AUTO" />
-                <action android:name="com.rbn.qtsettings.action.DNS_CUSTOM" />
-                <action android:name="com.rbn.qtsettings.action.DNS_ADGUARD" />
-                <action android:name="com.rbn.qtsettings.action.DNS_CLOUDFLARE" />
-                <action android:name="com.rbn.qtsettings.action.DNS_QUAD9" />
-                <action android:name="com.rbn.qtsettings.action.USB_ON" />
-                <action android:name="com.rbn.qtsettings.action.USB_OFF" />
+                <action android:name="com.zakir786lrk.tilebox.action.DNS_OFF" />
+                <action android:name="com.zakir786lrk.tilebox.action.DNS_AUTO" />
+                <action android:name="com.zakir786lrk.tilebox.action.DNS_CUSTOM" />
+                <action android:name="com.zakir786lrk.tilebox.action.DNS_ADGUARD" />
+                <action android:name="com.zakir786lrk.tilebox.action.DNS_CLOUDFLARE" />
+                <action android:name="com.zakir786lrk.tilebox.action.DNS_QUAD9" />
+                <action android:name="com.zakir786lrk.tilebox.action.USB_ON" />
+                <action android:name="com.zakir786lrk.tilebox.action.USB_OFF" />
+                <action android:name="com.zakir786lrk.tilebox.action.CAFFEINE_OFF" />
+                <action android:name="com.zakir786lrk.tilebox.action.CAFFEINE_5M" />
+                <action android:name="com.zakir786lrk.tilebox.action.CAFFEINE_10M" />
+                <action android:name="com.zakir786lrk.tilebox.action.CAFFEINE_30M" />
+                <action android:name="com.zakir786lrk.tilebox.action.CAFFEINE_INFINITE" />
+                <action android:name="com.zakir786lrk.tilebox.action.POWER_MENU" />
+                <action android:name="com.zakir786lrk.tilebox.action.LOCK_SCREEN" />
 
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
@@ -92,6 +112,7 @@
             android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
         </receiver>
 
@@ -115,6 +136,50 @@
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
             </intent-filter>
+        </service>
+
+        <service
+            android:name=".services.CaffeineTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_caffeine_off"
+            android:label="@string/tile_label_caffeine"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".services.PowerMenuTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_power_menu"
+            android:label="@string/tile_label_power_menu"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".services.CaffeineService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Keeping the screen awake for user-selected durations or until turned off" />
+        </service>
+
+        <service
+            android:name=".services.TileBoxAccessibilityService"
+            android:exported="false"
+            android:label="@string/accessibility_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
         </service>
 
         <service

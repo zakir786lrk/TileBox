@@ -126,13 +126,13 @@ jobs:
         run: |
           echo "Contents of APK release directory:"
           ls -la app/build/outputs/apk/release
-          mv app/build/outputs/apk/release/app-release-unsigned-signed.apk app/build/outputs/apk/release/quick-tile-settings-${{ env.VERSION_NAME }}.apk
+          mv app/build/outputs/apk/release/app-release-unsigned-signed.apk app/build/outputs/apk/release/tilebox-${{ env.VERSION_NAME }}.apk
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
         with:
           files: |
-            app/build/outputs/apk/release/quick-tile-settings-${{ env.VERSION_NAME }}.apk
+            app/build/outputs/apk/release/tilebox-${{ env.VERSION_NAME }}.apk
           body_path: fastlane/metadata/android/en-US/changelogs/${{ env.VERSION_CODE }}.txt
           generate_release_notes: true
           tag_name: ${{ github.ref_name }}

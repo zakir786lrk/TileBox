@@ -19,6 +19,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Quick-Tile Settings"
+rootProject.name = "TileBox"
 include(":app")
  

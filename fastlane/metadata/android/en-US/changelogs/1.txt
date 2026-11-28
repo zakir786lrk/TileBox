@@ -1,10 +1,5 @@
-Initial release of Quick-Tile Settings!
-Features:
-- Private DNS Quick Tile: Cycle Off, Auto, On (custom hostname).
-- USB Debugging Quick Tile: Toggle On/Off.
-- Customizable cycle states for both tiles.
-- Set custom DNS hostname.
-- Optional auto-revert to previous state for both tiles with configurable delay.
-- In-app settings UI built with Jetpack Compose.
-- Help dialog for ADB permission (`WRITE_SECURE_SETTINGS`).
-- English and German localization.
+Initial TileBox v1.0.0 release:
+- Forked from RBN-Apps/Quick-Tile-Settings with Private DNS & USB Debugging tiles
+- Added multi-toggle Caffeine tile (Off -> 1m -> 5m -> 10m -> 30m -> Infinite -> Off + custom durations) inspired by OpenAppsLabs/Coffee
+- Added Advanced Power Menu tile supporting Root, Shizuku, and Accessibility Service actions
+- Updated branding, shortcuts, backup/restore, and About credits
